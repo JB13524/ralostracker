@@ -1,2 +1,2 @@
-# Example
-An example greeter plugin
+# Ralos Tracker
+Plays a sound if your ralos spec hits twice and drains defence
