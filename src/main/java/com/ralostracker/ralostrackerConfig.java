@@ -1,11 +1,11 @@
-package com.RalosTracker;
+package com.ralostracker;
 
 import net.runelite.client.config.Config;
 import net.runelite.client.config.ConfigGroup;
 import net.runelite.client.config.ConfigItem;
 
 @ConfigGroup("RalosTracker")
-public interface RalosTrackerConfig extends Config
+public interface ralostrackerConfig extends Config
 {
 	@ConfigItem(
 			keyName = "soundVolume",

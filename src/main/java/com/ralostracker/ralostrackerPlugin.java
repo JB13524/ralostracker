@@ -1,13 +1,11 @@
 
-package com.RalosTracker;
+package com.ralostracker;
 
 import com.google.inject.Inject;
 import com.google.inject.Provides;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.Client;
-import net.runelite.api.Player;
 import net.runelite.api.Actor;
-import net.runelite.api.events.AnimationChanged;
 import net.runelite.api.events.HitsplatApplied;
 import net.runelite.api.events.GameTick;
 import net.runelite.client.config.ConfigManager;
@@ -20,12 +18,12 @@ import net.runelite.api.VarPlayer;
 @PluginDescriptor(
 		name = "Ralos Tracker"
 )
-public class RalosTrackerPlugin extends Plugin
+public class ralostrackerPlugin extends Plugin
 {
 	@Inject
 	private Client client;
 	@Inject
-	private RalosTrackerConfig config;
+	private ralostrackerConfig config;
 
 	private int previousSpecEnergy = -1;
 	private int ralosHitCount = 0;
@@ -46,9 +44,9 @@ public class RalosTrackerPlugin extends Plugin
 	}
 
 	@Provides
-	RalosTrackerConfig provideConfig(ConfigManager configManager)
+	ralostrackerConfig provideConfig(ConfigManager configManager)
 	{
-		return configManager.getConfig(RalosTrackerConfig.class);
+		return configManager.getConfig(ralostrackerConfig.class);
 	}
 
 	@Subscribe

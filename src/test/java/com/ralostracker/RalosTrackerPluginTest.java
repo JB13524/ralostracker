@@ -1,4 +1,4 @@
-package com.RalosTracker;
+package com.ralostracker;
 
 import net.runelite.client.RuneLite;
 import net.runelite.client.externalplugins.ExternalPluginManager;
@@ -7,7 +7,7 @@ public class RalosTrackerPluginTest
 {
 	public static void main(String[] args) throws Exception
 	{
-		ExternalPluginManager.loadBuiltin(RalosTrackerPlugin.class);
+		ExternalPluginManager.loadBuiltin(ralostrackerPlugin.class);
 		RuneLite.main(args);
 	}
 }
