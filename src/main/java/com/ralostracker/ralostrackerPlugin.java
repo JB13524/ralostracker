@@ -1,18 +1,20 @@
-
 package com.ralostracker;
 
 import com.google.inject.Inject;
 import com.google.inject.Provides;
 import lombok.extern.slf4j.Slf4j;
+
 import net.runelite.api.Client;
 import net.runelite.api.Actor;
+import net.runelite.api.VarPlayer;
 import net.runelite.api.events.HitsplatApplied;
 import net.runelite.api.events.GameTick;
+
+import net.runelite.client.audio.AudioPlayer;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
-import net.runelite.api.VarPlayer;
 
 @Slf4j
 @PluginDescriptor(
@@ -22,8 +24,12 @@ public class ralostrackerPlugin extends Plugin
 {
 	@Inject
 	private Client client;
+
 	@Inject
 	private ralostrackerConfig config;
+
+	@Inject
+	private AudioPlayer audioPlayer;
 
 	private int previousSpecEnergy = -1;
 	private int ralosHitCount = 0;
@@ -123,23 +129,6 @@ public class ralostrackerPlugin extends Plugin
 	{
 		try
 		{
-			java.io.InputStream sound =
-					getClass().getResourceAsStream("/ralos-hit.wav");
-
-			if (sound == null)
-			{
-				log.warn("Ralos sound file not found!");
-				return;
-			}
-
-			javax.sound.sampled.AudioInputStream audio =
-					javax.sound.sampled.AudioSystem.getAudioInputStream(sound);
-
-			javax.sound.sampled.Clip clip =
-					javax.sound.sampled.AudioSystem.getClip();
-
-			clip.open(audio);
-
 			// Get volume from plugin settings (0-100)
 			int volume = Math.max(0, Math.min(100, config.soundVolume()));
 
@@ -148,20 +137,12 @@ public class ralostrackerPlugin extends Plugin
 					? -80.0f
 					: (float) (20.0 * Math.log10(volume / 100.0));
 
-			javax.sound.sampled.FloatControl gain = (javax.sound.sampled.FloatControl)
-							clip.getControl(javax.sound.sampled.FloatControl.Type.MASTER_GAIN);
-
-			gain.setValue(Math.max(gain.getMinimum(), Math.min(gain.getMaximum(), decibels)));
-
-			clip.addLineListener(event ->
-			{
-				if (event.getType() == javax.sound.sampled.LineEvent.Type.STOP)
-				{
-					clip.close();
-				}
-			});
-
-			clip.start();
+			// Play sound using RuneLite's AudioPlayer
+			audioPlayer.play(
+					getClass(),
+					"/ralos-hit.wav",
+					decibels
+			);
 		}
 		catch (Exception e)
 		{
